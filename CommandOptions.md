@@ -10,7 +10,7 @@ python -m alarm-craft [options]
 |-|-|
 |`-f`, `--no-confirm-changeset`|Specify this option to update alarms without [confirming changeset](#confirm-changeset).|
 |`-n`, `--notification-topic-arn` NOTIFICATION_TOPIC_ARN[,NOTIFICATION_TOPIC_ARN...] |A list of Topic ARNs to notify alarms. This list is combined with a specified Topics in [config file](#configuration-schemas)|
-|`-c`, `--config-file` CONFIG_FILE|A path of [config file](Configuration). If not specified, runs with an empty config which no alarms are created.|
+|`-c`, `--config-file` CONFIG_FILE|**(Required)** A path of [config file](Configuration).|
 |`-u`, `--update-existing-alarms`|Specify this option to update the properties of an existing alarm. The default behavior is not to update existing alarms.|
 
 ## Console Output
