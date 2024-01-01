@@ -2,3 +2,4 @@
 
 * [Command Line Options](CommandOptions)
 * [Configuration](Configuration)
+* [Permission & Credentials](Permissions-&-Credentials)
