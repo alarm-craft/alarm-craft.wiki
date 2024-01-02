@@ -1,16 +1,32 @@
 # Permission
 
-The `alarm-craft` needs permission to execute the below actions.
+The `alarm-craft` needs permission to do some actions.  
+Below is an example IAM Policy document.
 
 ```json
-"Action": [
-  "resourcegroupstaggingapi:GetResources",
-  "apigateway:Get",
-  "cloudwatch:DescribeAlarms",
-  "cloudwatch:PutMetricAlarm",
-  "cloudwatch:DeleteAlarms",
-  "tag:GetResources"
-]
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AlarmCraftGeneralPolicy",
+      "Effect": "Allow",
+      "Action": [
+        "resourcegroupstaggingapi:GetResources",
+        "cloudwatch:DescribeAlarms",
+        "cloudwatch:PutMetricAlarm",
+        "cloudwatch:DeleteAlarms",
+        "tag:GetResources"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AlarmCraftApiGatewayRestAPIAsTargetPolicy",
+      "Effect": "Allow",
+      "Action": "apigateway:Get",
+      "Resource": "*"
+    },
+  ]
+}
 ```
 
 For running on a computing resource like EC2 Instance, CodeBuild or others, attach an IAM Policy allowing above actions.  
