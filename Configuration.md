@@ -15,7 +15,7 @@
     - **`target_resource_tags`**: tag(s) to filter the resources. giving two or more tags requires having all specified tags. Refer to *[#/definitions/tags](#definitions/tags)*.
   - **`api_call_intervals_in_millis`** *(integer)*: interval to call the CloudWatch Service APIs. the maximum number of requests are restricted 9TPS for DescribeAlarms and 3TPS for PutMetricAlarm/DeleteAlarms by [Service Quota](https://docs.aws.amazon.com/ja_jp/AmazonCloudWatch/latest/monitoring/cloudwatch_limits.html). Default: `"334 (ms)"`.
 - **`resources`** *(object)*: configs for target resources and its alarms. Cannot contain additional properties.
-  - **`^[\-0-9A-Za-z]*$`**: individual config for target resources and its alarms. Refer to *[#/definitions/resource_config](#definitions/resource_config)*.
+  - **`^[\-0-9A-Za-z]*$`**: arbitrary key with individual config for target resources and its alarms. Refer to *[#/definitions/resource_config](#definitions/resource_config)*.
 ## Definitions
 
 - <a id="definitions/resource_config"></a>**`resource_config`** *(object)*: configs for target resource. Cannot contain additional properties.
