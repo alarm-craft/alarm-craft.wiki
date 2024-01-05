@@ -3,13 +3,15 @@ This page shows an example configuration to integrate the `alarm-craft` with you
 ## Example Architecture for Automated Alarm Updating
 ![automation](assets/integration.drawio.svg "Automated Alarm Updating")
 
-Assuming you have several CodePipelines to deploy your resources, and you want to update alarms automatically to monitor the created resources.
+Suppose you have several CodePipelines deploying resources and you want to automatically update alarms to monitor them every time resources are created and/or deleted.
+
+Here is an steps to implement this architecture.  
 
 1. Create a CodeCommit repository having the below files.
     * `config.json`: your alarm configuration. See [Configuration](Configuration.md).
     * `buildspec.yml`: runs `alarm-craft`
         * Ensure passing `-f` option so that `alarm-craft` will update alarms without asking.
-        * ${topic} is an environment variable set ARN of SNS Topic. With `-n` option to notify the alarms to the topic. 
+        * `${topic}`` is an environment variable set ARN of SNS Topic. With `-n` option to notify the alarms to the topic. 
         ```yaml
         version: 0.2
 
@@ -44,8 +46,8 @@ Assuming you have several CodePipelines to deploy your resources, and you want t
     * `ServiceRole`: Set an ARN of IAM Role for this CodeBuild. For permissions of `alarm-craft`, see [Permissions & Credentials](Permissions-&-Credentials.md)
     * `Environment`
         * `Type`, `ComputeType`: See [compute types](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html)
-        * `Image`: See [docker images](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-available.html). Ensure the python version >= 3.9.
-        * `EnvironmentVariables`: Configure some necessary variables. In this example, set a SNS Topic ARN for  buildspec.yml abovementioned.
+        * `Image`: See [docker images](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-available.html). Ensure the installed python version is 3.9 or above.
+        * `EnvironmentVariables`: Configure some necessary variables. In this example, set a SNS Topic ARN for `buildspec.yml` abovementioned.
     * `Source`
         * `Location`: CodeCommit Clone URL
 1. Setup an EventBridge rule. Below is a snippet of a CloudFormation template.
@@ -98,5 +100,5 @@ Assuming you have several CodePipelines to deploy your resources, and you want t
 1. Now the `alarm-craft` automatically runs at every time your CodePipeline completes successfully. The `alarm-craft` works idempotent. It updates alarms eventually consistent with your AWS resources created or deleted by the CodePipeline.
 
 ## Alternatives
-* To manage the configuration file and buildspec in the CodeCommit, may use Github repository or S3 etc instead.
-* Event from the CodePipelines as a trigger to invoke the `alarm-craft`, may use CloudFormation Stack or CodeDeploy etc instead.
+* **Maintain config.json and buildspec.yml**:  May use Github repositories, S3 or other repos [supported](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-codebuild-project-source.html#cfn-codebuild-project-source-type) in CodeBuild, instead of CodeCommit.
+* **Trigger  the `alarm-craft`**: May use events from CloudFormation Stack, CodeDeploy or other deploy tools supported in EventBridge, instead of CodePipelines events.
