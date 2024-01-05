@@ -1,4 +1,10 @@
-# Configuration By Examples
+## Example config files
+See [config-min-sample.json](https://github.com/ryo-murai/alarm-craft/blob/main/config-min-sample.json) for minimal case or [config-sample.json](https://github.com/ryo-murai/alarm-craft/blob/main/config-sample.json) for more complex case.   
+
+## Configuration Schema Specification
+For complete configuration specification, refer [Configuration](Configuration).
+
+## Examples
 
 ### Filter by resource name
 
