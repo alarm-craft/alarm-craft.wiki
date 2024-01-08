@@ -1,38 +1,16 @@
 # alarm-craft
 
-[![Python - Version](https://img.shields.io/badge/Python-3.9%2B-3776AB.svg?logo=python&style=flat)](https://www.python.org/downloads/)
-[![PyPI - Version](https://img.shields.io/pypi/v/alarm-craft)](https://pypi.org/project/alarm-craft/)
-[![PyPI - License](https://img.shields.io/pypi/l/alarm-craft)](https://pypi.org/project/alarm-craft/)
-![aws](https://img.shields.io/badge/-Amazon%20Web%20Services-232F3E.svg?logo=amazon-aws&style=flat)
-
-----
-
-In modern architectures such as serverless and microservices, the number of cloud-managed resources tends to grow, making monitoring a challenging task. `alarm-craft` is a tool designed to address this issue.
+With modern architectures such as serverless and microservices, the number of resources managed in the cloud tends to increase, making monitoring a challenging task. `alarm-craft` is a tool designed to address this problem.
 
 ## Features
 
 - **Bulk Generation**: Generates the necessary monitoring alarms in bulk with a single command.
-- **Declarative Config**: Provides a [declarative config](Configuration) to specify monitoring targets using resource names or tags.
-- **Flexible Condition Definition**: Allows flexible definition of alarm conditions, including metrics and thresholds.
-- **Integration with Your Deployment Pipeline**: A CLI tool written in Python that [integrates](Automation) seamlessly into your deployment pipeline.
+- **Flexible Alarm Definition**: Allows flexible definition of alarm conditions, including metrics and thresholds.
+- **Declarative Config**: Provides [declarative configurations](ConfigurationByExample) for monitoring targets using resource name or tag.
+- **Integration with Your Deployment Pipeline**: A CLI tool written in Python that can be seamlessly [integrated](Automation) into the deployment pipeline.
+- **DevOps**: By leveraging declarative configurations based on the tag strategy and integrating `alarm-craft` with the deployment pipeline, DevOps teams can automatically monitor newly deployed resources.
 
-## Installation
-
-alarm-craft works with Python 3.9 or above. Install it using the following command:
-
-```bash
-pip install alarm-craft
-```
-
-## Usage
-Basic usage involves a command like the following:
-
-```bash
-alarm-craft --config-file alarm-config.json
-```
-
-For detailed instructions and information on configuring the tool, refer to the following contents.
-
+<a id="toc"></a>
 
 ## Table Of Contents
 
