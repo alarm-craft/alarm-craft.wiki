@@ -1,7 +1,7 @@
 # Usage
 
 ```bash
-python -m alarm-craft [options]
+alarm-craft [options]
 ```
 
 ## Command Line Options
