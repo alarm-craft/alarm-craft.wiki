@@ -36,4 +36,4 @@
   - **`TreatMissingData`** *(string)*
 - <a id="definitions/tags"></a>**`tags`** *(object)*: Cannot contain additional properties.
   - **`^[0-9A-Za-z.:+=@_/-]*$`** *(string)*: tag key. refer [Tag naming convensions](https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html#tag-conventions).
-- <a id="definitions/target_resource_type"></a>**`target_resource_type`** *(string)*: type of target resource. Must be one of: `["lambda:function", "states:stateMachine", "apigateway:restapi", "sns:topic", "sqs:queue", "events:rule"]`.
+- <a id="definitions/target_resource_type"></a>**`target_resource_type`** *(string)*: type of target resource. Must be one of: `["lambda:function", "states:stateMachine", "apigateway:restapi", "apigateway:apis", "sns:topic", "sqs:queue", "events:rule", "scheduler:schedule-group"]`.
