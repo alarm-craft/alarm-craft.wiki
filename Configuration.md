@@ -1,4 +1,3 @@
-
 # Schema definition of `alarm-craft` config file
 
 ## Properties
@@ -19,11 +18,11 @@
 ## Definitions
 
 - <a id="definitions/resource_config"></a>**`resource_config`** *(object)*: configs for target resource. Cannot contain additional properties.
-  - **`target_resource_type`** *(string, required)*: type of target resource. Must be one of: `["lambda:function", "states:stateMachine", "apigateway:restapi", "sns:topic", "sqs:queue", "events:rule"]`.
+  - **`target_resource_type`**: Refer to *[#/definitions/target_resource_type](#definitions/target_resource_type)*.
   - **`target_resource_name_pattern`** *(string)*: regular expression to filter by the name of resources. global config will be overridden.
   - **`target_resource_tags`**: tag(s) to filter the resources. giving two or more tags requires having all specified tags. global config will be merged. Refer to *[#/definitions/tags](#definitions/tags)*.
   - **`alarm`** *(object, required)*: Cannot contain additional properties.
-    - **`namespace`** *(string, required)*: namespace of the metric. refer [Metrics published by AWS Services](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/aws-services-cloudwatch-metrics.html).
+    - **`namespace`** *(string)*: namespace of the metric if you monitor a custom metric. The default is namespace of the [Metrics published by AWS Services](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/aws-services-cloudwatch-metrics.html).
     - **`metrics`** *(array, required)*: name of the metric. refer [Metrics published by AWS Services](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/aws-services-cloudwatch-metrics.html). Length must be at least 1.
       - **Items** *(string)*
     - **`alarm_param_overrides`** *(object)*: alarm params for metric. specify the metrics name as a key. Cannot contain additional properties.
@@ -37,3 +36,4 @@
   - **`TreatMissingData`** *(string)*
 - <a id="definitions/tags"></a>**`tags`** *(object)*: Cannot contain additional properties.
   - **`^[0-9A-Za-z.:+=@_/-]*$`** *(string)*: tag key. refer [Tag naming convensions](https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html#tag-conventions).
+- <a id="definitions/target_resource_type"></a>**`target_resource_type`** *(string)*: type of target resource. Must be one of: `["lambda:function", "states:stateMachine", "apigateway:restapi", "sns:topic", "sqs:queue", "events:rule"]`.
