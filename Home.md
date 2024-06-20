@@ -14,7 +14,7 @@ With modern architectures such as serverless and microservices, the number of re
 
 ## Table Of Contents
 
-- [Quick Start](https://github.com/ryo-murai/alarm-craft#quick-start)
+- [Quick Start](https://github.com/alarm-craft/alarm-craft#quick-start)
 - [Command Line Options](CommandOptions)
 - Configuration
     - [Configuration by Examples](ConfigurationByExample)
